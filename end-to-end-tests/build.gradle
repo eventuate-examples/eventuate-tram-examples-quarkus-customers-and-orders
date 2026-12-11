@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     api project(":order-history-service-common")
     api project(":customer-service-api-web")
     api project(":order-service-api-web")
