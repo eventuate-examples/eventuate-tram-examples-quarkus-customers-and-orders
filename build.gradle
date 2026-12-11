@@ -1,6 +1,5 @@
 buildscript {
     repositories {
-        jcenter()
         mavenCentral()
     }
     dependencies {
@@ -9,18 +8,24 @@ buildscript {
     }
 }
 
+plugins {
+    id 'org.kordamp.gradle.jandex' version '2.3.0' apply false
+}
+
 
 apply plugin: 'docker-compose'
 
 subprojects {
 
-    apply plugin: "java"
-    sourceCompatibility = 1.8
-    targetCompatibility = 1.8
+    apply plugin: "java-library"
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(17)
+        }
+    }
 
     repositories {
         mavenCentral()
-        jcenter()
         eventuateMavenRepoUrl.split(',').each { repoUrl -> maven { url repoUrl } }
     }
 
@@ -33,7 +38,8 @@ subprojects {
 
 dockerCompose {
     environment.put "EVENTUATE_MESSAGING_KAFKA_IMAGE_VERSION", eventuateMessagingKafkaImageVersion
-    environment.put "EVENTUATE_COMMON_VERSION", eventuateCommonImageVersion
+    environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
+    environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
     environment.put "EVENTUATE_CDC_VERSION", eventuateCdcImageVersion
     environment.put "EVENTUATE_JAVA_BASE_IMAGE_VERSION", eventuateExamplesBaseImageVersion
 
@@ -61,5 +67,11 @@ dockerCompose {
     postgreswal {
         projectName = "eventuate-teqco"
         useComposeFiles = ["docker-compose-postgres-wal.yml"]
+    }
+}
+
+subprojects {
+    tasks.withType(Javadoc).configureEach {
+        dependsOn tasks.matching { it.name == 'jandex' }
     }
 }

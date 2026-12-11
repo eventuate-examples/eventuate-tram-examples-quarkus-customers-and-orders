@@ -2,7 +2,7 @@ package io.eventuate.examples.tram.ordersandcustomers.orderhistory.common;
 
 import io.eventuate.examples.tram.ordersandcustomers.commondomain.Money;
 import io.eventuate.examples.tram.ordersandcustomers.commondomain.OrderState;
-import io.quarkus.mongodb.panache.MongoEntity;
+import io.quarkus.mongodb.panache.common.MongoEntity;
 import org.bson.codecs.pojo.annotations.BsonId;
 
 @MongoEntity(collection="Order")

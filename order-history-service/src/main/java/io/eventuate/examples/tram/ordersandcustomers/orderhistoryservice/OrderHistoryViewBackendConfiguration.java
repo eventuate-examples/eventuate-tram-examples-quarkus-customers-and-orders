@@ -5,8 +5,8 @@ import io.eventuate.examples.tram.ordersandcustomers.orderhistoryservice.service
 import io.eventuate.tram.events.subscriber.DomainEventDispatcher;
 import io.eventuate.tram.events.subscriber.DomainEventDispatcherFactory;
 
-import javax.inject.Named;
-import javax.inject.Singleton;
+import jakarta.inject.Named;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class OrderHistoryViewBackendConfiguration {

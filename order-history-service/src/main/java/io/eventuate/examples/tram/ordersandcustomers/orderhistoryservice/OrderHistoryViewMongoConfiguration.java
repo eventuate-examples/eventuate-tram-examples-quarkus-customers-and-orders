@@ -4,7 +4,7 @@ import io.eventuate.examples.tram.ordersandcustomers.orderhistoryservice.domain.
 import io.eventuate.examples.tram.ordersandcustomers.orderhistoryservice.domain.OrderViewRepository;
 import io.eventuate.examples.tram.ordersandcustomers.orderhistoryservice.service.OrderHistoryViewService;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class OrderHistoryViewMongoConfiguration {

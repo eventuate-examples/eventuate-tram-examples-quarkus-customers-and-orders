@@ -8,7 +8,7 @@ import io.eventuate.examples.tram.ordersandcustomers.commondomain.OrderState;
 import io.eventuate.examples.tram.ordersandcustomers.orderhistory.common.OrderView;
 import io.quarkus.mongodb.panache.PanacheMongoRepositoryBase;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class OrderViewRepository implements PanacheMongoRepositoryBase<OrderView, Long> {

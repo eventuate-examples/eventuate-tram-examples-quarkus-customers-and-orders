@@ -4,7 +4,7 @@ import io.eventuate.examples.tram.ordersandcustomers.customers.service.OrderEven
 import io.eventuate.tram.events.subscriber.DomainEventDispatcher;
 import io.eventuate.tram.events.subscriber.DomainEventDispatcherFactory;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 @Singleton
 public class CustomerConfiguration {

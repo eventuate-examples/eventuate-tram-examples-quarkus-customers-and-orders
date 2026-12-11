@@ -1,10 +1,10 @@
 plugins {
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
-    compile project(":common")
-    compile 'io.quarkus:quarkus-mongodb-panache'
+    api project(":common")
+    api 'io.quarkus:quarkus-mongodb-panache'
 
 
 }

@@ -8,8 +8,6 @@ services:
     restart: always
     ports:
       - "8081:8080"
-    volumes:
-      - ./build/libs:/app
     depends_on:
       - postgres
       - kafka
@@ -30,8 +28,6 @@ services:
     restart: always
     ports:
       - "8082:8080"
-    volumes:
-      - ./build/libs:/app
     depends_on:
       - postgres
       - kafka
@@ -62,7 +58,7 @@ services:
       QUARKUS_MONGODB_CONNECTION_STRING: mongodb://mongodb:27017/customers_and_orders
 
   zookeeper:
-    image: eventuateio/eventuate-zookeeper:$EVENTUATE_COMMON_VERSION
+    image: eventuateio/eventuate-zookeeper:${EVENTUATE_COMMON_ZOOKEEPER_VERSION}
     ports:
       - 2181:2181
     environment:
@@ -83,10 +79,10 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: LC
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_HEAP_OPTS: -Xmx192m
+      KAFKA_HEAP_OPTS: -Xmx256m
 
   postgres:
-    image: eventuateio/eventuate-postgres:$EVENTUATE_COMMON_VERSION
+    image: eventuateio/eventuate-postgres:${EVENTUATE_COMMON_DATABASE_VERSION}
     ports:
       - 5432:5432
     environment:

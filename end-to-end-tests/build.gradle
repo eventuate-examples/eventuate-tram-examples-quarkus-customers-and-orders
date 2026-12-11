@@ -1,18 +1,19 @@
 plugins {
     id "io.quarkus" version "${quarkusVersion}"
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
-    compile project(":order-history-service-common")
-    compile project(":customer-service-api-web")
-    compile project(":order-service-api-web")
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.14.0"
+    api project(":order-history-service-common")
+    api project(":customer-service-api-web")
+    api project(":order-service-api-web")
 
-    testCompile "io.eventuate.util:eventuate-util-test:$eventuateUtilVersion"
-    testCompile 'io.quarkus:quarkus-junit5'
+    testImplementation "io.eventuate.util:eventuate-util-test:$eventuateUtilVersion"
+    testImplementation 'io.quarkus:quarkus-junit5'
 
-    testCompile 'io.quarkus:quarkus-rest-client'
-    testCompile 'io.quarkus:quarkus-resteasy-jackson'
+    testImplementation 'io.quarkus:quarkus-resteasy-client'
+    testImplementation 'io.quarkus:quarkus-resteasy-jackson'
 
 
 }

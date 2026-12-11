@@ -1,10 +1,10 @@
 plugins {
-    id 'org.kordamp.gradle.jandex' version '0.6.0'
+    id 'org.kordamp.gradle.jandex'
 }
 
 dependencies {
-    compile "io.eventuate.tram.core:eventuate-tram-quarkus-events"
-    compile 'javax.persistence:javax.persistence-api:2.2'
-    compile "commons-lang:commons-lang:2.6"
+    api "io.eventuate.tram.core:eventuate-tram-quarkus-events"
+    api 'jakarta.persistence:jakarta.persistence-api'
+    api "commons-lang:commons-lang:2.6"
 }
 
